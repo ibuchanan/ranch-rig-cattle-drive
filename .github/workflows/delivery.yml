@@ -1,0 +1,68 @@
+# Continuous delivery, as a reusable workflow: every push to the branch that
+# passes `dagger check` is released by the caller's `ci` module, which wires
+# Cattle Drive to its repository facts.
+#
+# Call it from a workflow triggered on push, pull_request and workflow_dispatch:
+#
+#   jobs:
+#     delivery:
+#       uses: ibuchanan/ranch-rig-cattle-drive/.github/workflows/delivery.yml@vX.Y.Z
+#       permissions:
+#         contents: write
+#
+# A called workflow can only narrow the caller's permissions, so the caller
+# grants contents: write and the check job narrows it back to read.
+name: Delivery
+
+on:
+  workflow_call:
+    inputs:
+      dagger-version:
+        description: Dagger CLI version to run.
+        type: string
+        default: v1.0.0
+      branch:
+        description: The branch that releases.
+        type: string
+        default: main
+
+# Queue runs instead of overlapping them, so releases happen one at a time.
+concurrency:
+  group: delivery-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
+        with:
+          version: ${{ inputs.dagger-version }}
+      - run: dagger check
+
+  release:
+    needs: check
+    # A release commit is the output of this job; never release it again.
+    if: >-
+      github.event_name != 'pull_request'
+      && github.ref == format('refs/heads/{0}', inputs.branch)
+      && !startsWith(github.event.head_commit.message, 'chore(release):')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dagger/dagger-for-github@27b130bf0f79a7f6fbbbe0fbca6760dc9bb40a77 # v8.4.1
+        with:
+          version: ${{ inputs.dagger-version }}
+      - run: >-
+          dagger api call ci release
+          --github-token=env://GITHUB_TOKEN
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

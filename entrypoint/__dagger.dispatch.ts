@@ -8,7 +8,7 @@ import "../clients/loader.gen.js"
 import { __loadObject as __loadCoreObject } from "../clients/loader.gen.js"
 import * as telemetry from "@dagger.io/telemetry"
 import { mkdirSync, writeFileSync } from "node:fs"
-import type { CattleDrive } from "../src/index"
+import type { CattleDrive, Drive } from "../src/index"
 
 // An interface value crosses the boundary as the engine ID of the object
 // implementing it, so the only values that can be returned are ones carrying
@@ -31,8 +31,11 @@ async function __interfaceID(value: any, ifaceName: string): Promise<string | nu
 function rebuildCattleDrive(state: any): CattleDrive {
   const __obj = Object.assign(Object.create(__module0.CattleDrive.prototype), state ?? {})
   if (state) {
-    if (state["source"] !== undefined && state["source"] !== null) {
-      __obj["source"] = __loadCoreObject(state["source"], "Directory")
+    if (state["githubToken"] !== undefined && state["githubToken"] !== null) {
+      __obj["githubToken"] = __loadCoreObject(state["githubToken"], "Secret")
+    }
+    if (state["metadata"] !== undefined && state["metadata"] !== null) {
+      __obj["metadata"] = ({ "Bun": "bun", "None": "none", "Npm": "npm" } as Record<string, string>)[state["metadata"]] ?? state["metadata"]
     }
   }
   return __obj
@@ -41,8 +44,42 @@ function rebuildCattleDrive(state: any): CattleDrive {
 async function serializeCattleDrive(__obj: CattleDrive): Promise<any> {
   if (__obj === null || __obj === undefined) return __obj
   const __state: any = { ...__obj }
-  if ((__obj as any)["source"] !== undefined && (__obj as any)["source"] !== null) {
-    __state["source"] = await ((__obj as any)["source"]).id()
+  if ((__obj as any)["githubToken"] !== undefined && (__obj as any)["githubToken"] !== null) {
+    __state["githubToken"] = await ((__obj as any)["githubToken"]).id()
+  }
+  if ((__obj as any)["metadata"] !== undefined && (__obj as any)["metadata"] !== null) {
+    __state["metadata"] = ({ "bun": "Bun", "none": "None", "npm": "Npm" } as Record<string, string>)[(__obj as any)["metadata"]] ?? (__obj as any)["metadata"]
+  }
+  return __state
+}
+
+function rebuildDrive(state: any): Drive {
+  const __obj = Object.assign(Object.create(__module0.Drive.prototype), state ?? {})
+  if (state) {
+    if (state["files"] !== undefined && state["files"] !== null) {
+      __obj["files"] = (state["files"] as any[]).map((__v) => __v)
+    }
+    if (state["githubToken"] !== undefined && state["githubToken"] !== null) {
+      __obj["githubToken"] = __loadCoreObject(state["githubToken"], "Secret")
+    }
+    if (state["prepared"] !== undefined && state["prepared"] !== null) {
+      __obj["prepared"] = __loadCoreObject(state["prepared"], "Container")
+    }
+  }
+  return __obj
+}
+
+async function serializeDrive(__obj: Drive): Promise<any> {
+  if (__obj === null || __obj === undefined) return __obj
+  const __state: any = { ...__obj }
+  if ((__obj as any)["files"] !== undefined && (__obj as any)["files"] !== null) {
+    __state["files"] = await Promise.all(((__obj as any)["files"] as any[]).map(async (__v) => __v))
+  }
+  if ((__obj as any)["githubToken"] !== undefined && (__obj as any)["githubToken"] !== null) {
+    __state["githubToken"] = await ((__obj as any)["githubToken"]).id()
+  }
+  if ((__obj as any)["prepared"] !== undefined && (__obj as any)["prepared"] !== null) {
+    __state["prepared"] = await ((__obj as any)["prepared"]).id()
   }
   return __state
 }
@@ -72,19 +109,72 @@ async function invoke(
       switch (fnName) {
 
         case "": {
-          const __arg_ws = args["ws"] === undefined || args["ws"] === null ? args["ws"] : __loadCoreObject(args["ws"], "Workspace")
-          const __arg_baseImageAddress = args["baseImageAddress"]
-          const __result = await new __module0.CattleDrive(__arg_ws, __arg_baseImageAddress) as unknown as CattleDrive
+          const __arg_repository = args["repository"] === undefined || args["repository"] === null ? args["repository"] : args["repository"]
+          const __arg_githubToken = args["githubToken"] === undefined || args["githubToken"] === null ? args["githubToken"] : __loadCoreObject(args["githubToken"], "Secret")
+          const __arg_branch = args["branch"]
+          const __arg_metadata = ({ "Bun": "bun", "None": "none", "Npm": "npm" } as Record<string, string>)[args["metadata"]] ?? args["metadata"]
+          const __arg_authorName = args["authorName"]
+          const __arg_authorEmail = args["authorEmail"]
+          const __arg_apiUrl = args["apiUrl"]
+          const __arg_uploadsUrl = args["uploadsUrl"]
+          const __result = await new __module0.CattleDrive(__arg_repository, __arg_githubToken, __arg_branch, __arg_metadata, __arg_authorName, __arg_authorEmail, __arg_apiUrl, __arg_uploadsUrl) as unknown as CattleDrive
           return await serializeCattleDrive(__result)
         }
 
-        case "container": {
+        case "checkout": {
           const __parent = rebuildCattleDrive(parentJson)
-          const __result = await __parent.container()
+          const __arg_ref = args["ref"] === undefined || args["ref"] === null ? args["ref"] : args["ref"]
+          const __arg_toolchain = args["toolchain"] === undefined || args["toolchain"] === null ? args["toolchain"] : __loadCoreObject(args["toolchain"], "Container")
+          const __arg_install = args["install"] === undefined || args["install"] === null ? args["install"] : (args["install"] as any[]).map((__v) => __v)
+          const __result = await __parent.checkout(__arg_ref, __arg_toolchain, __arg_install)
           return await (__result).id()
+        }
+
+        case "prepare": {
+          const __parent = rebuildCattleDrive(parentJson)
+          const __arg_toolchain = args["toolchain"] === undefined || args["toolchain"] === null ? args["toolchain"] : __loadCoreObject(args["toolchain"], "Container")
+          const __arg_install = args["install"] === undefined || args["install"] === null ? args["install"] : (args["install"] as any[]).map((__v) => __v)
+          const __arg_format = args["format"] === undefined || args["format"] === null ? args["format"] : (args["format"] as any[]).map((__v) => __v)
+          const __arg_gitCliff = args["gitCliff"]
+          const __result = await __parent.prepare(__arg_toolchain, __arg_install, __arg_format, __arg_gitCliff)
+          return await serializeDrive(__result)
+        }
+
+        case "publish": {
+          const __parent = rebuildCattleDrive(parentJson)
+          const __arg_tag = args["tag"] === undefined || args["tag"] === null ? args["tag"] : args["tag"]
+          const __arg_assets = args["assets"] === undefined || args["assets"] === null ? args["assets"] : (args["assets"] as any[]).map((__v) => __loadCoreObject(__v, "File"))
+          const __arg_notes = args["notes"]
+          const __result = await __parent.publish(__arg_tag, __arg_assets, __arg_notes)
+          return __result
         }
         default:
           throw new Error(`unknown function ${fnName} on CattleDrive`)
+      }
+    }
+    case "Drive": {
+      switch (fnName) {
+
+        case "": {
+          const __result = new __module0.Drive()
+          return await serializeDrive(__result)
+        }
+
+        case "container": {
+          const __parent = rebuildDrive(parentJson)
+          const __result = await __parent.container()
+          return await (__result).id()
+        }
+
+        case "ship": {
+          const __parent = rebuildDrive(parentJson)
+          const __arg_assets = args["assets"] === undefined || args["assets"] === null ? args["assets"] : (args["assets"] as any[]).map((__v) => __loadCoreObject(__v, "File"))
+          const __arg_dryRun = args["dryRun"]
+          const __result = await __parent.ship(__arg_assets, __arg_dryRun)
+          return __result
+        }
+        default:
+          throw new Error(`unknown function ${fnName} on Drive`)
       }
     }
     default:

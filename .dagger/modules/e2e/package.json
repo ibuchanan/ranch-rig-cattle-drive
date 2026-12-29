@@ -1,0 +1,21 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "dagger": {
+    "runtime": "bun@1.5.0",
+    "baseImage": "oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645"
+  },
+  "dependencies": {
+    "@dagger.io/cattle-drive": "file:./clients/cattle-drive",
+    "@dagger.io/connect": "1.0.0-beta.5",
+    "@dagger.io/core": ">=1.0.0 <1.0.1",
+    "@dagger.io/module": "1.0.0-beta.5",
+    "@dagger.io/session": "1.0.0-beta.5",
+    "@dagger.io/telemetry": "1.0.0-beta.5",
+    "typescript": "5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24"
+  }
+}

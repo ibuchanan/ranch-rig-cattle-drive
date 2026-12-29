@@ -7,3 +7,19 @@ module = "typescript-sdk"
 [sdks.typescript.scopes."."]
 is-module = true
 name = "cattle-drive"
+
+[modules.e2e]
+source = ".dagger/modules/e2e"
+
+[sdks.typescript.scopes.".dagger/modules/e2e"]
+is-module = true
+name = "e2e"
+clients = ["."]
+
+[modules.ci]
+source = ".dagger/modules/ci"
+
+[sdks.typescript.scopes.".dagger/modules/ci"]
+is-module = true
+name = "ci"
+clients = ["."]

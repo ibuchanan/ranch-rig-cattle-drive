@@ -2,5 +2,5 @@
   "version": "0.2",
   "language": "en",
   "words": ["diataxis", "secretspec", "webtriggers"],
-  "ignorePaths": ["node_modules/**", "vendor/**"]
+  "ignorePaths": ["node_modules/**", "vendor/**"],
 }

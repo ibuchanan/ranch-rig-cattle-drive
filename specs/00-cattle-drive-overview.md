@@ -370,8 +370,8 @@ Check how permissions narrow per job in a called workflow before adopting it.
 
 Follow Drop Calf's layout. The module is at the repository root:
 `dagger.toml` with scope `"."` and `is-module = true`, plus `dagger-module.toml`,
-`entrypoint/`, `clients/` and `src/`. Development tooling is Bun, Biome and
-Lefthook, as in Drop Calf.
+`entrypoint/`, `clients/` and `src/`. Development tooling is Bun, including
+`bun fmt` and `bun lint`, and Lefthook.
 
 Cattle Drive releases itself with its own `CattleDrive` class. Its root module
 exposes `release` and `publish` the same way a consumer does, and its workflow is
