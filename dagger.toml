@@ -1,0 +1,9 @@
+[modules.typescript-sdk]
+source = "github.com/dagger/typescript-sdk"
+
+[sdks.typescript]
+module = "typescript-sdk"
+
+[sdks.typescript.scopes."."]
+is-module = true
+name = "cattle-drive"

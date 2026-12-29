@@ -1,0 +1,5 @@
+name = "cattle-drive"
+
+[entrypoint]
+kind = "dang"
+source = "./entrypoint"
