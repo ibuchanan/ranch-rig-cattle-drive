@@ -156,11 +156,11 @@ export class CattleDrive {
   ) {}
 
   /** The repository at a ref, with its full history, installed in the toolchain at /src. */
-  @func({ cache: "never" })
+  @func({ cache: "session" })
   checkout(ref: string, toolchain: Container, install: string[]): Container;
 
   /** Prepare the next release from the remote branch head. */
-  @func({ cache: "never" })
+  @func({ cache: "session" })
   prepare(
     toolchain: Container,
     install: string[], // e.g. ["npm", "ci", "--no-audit", "--no-fund"]
@@ -192,6 +192,13 @@ export class Drive {
 }
 ```
 
+`prepare` and `checkout` are cached for the session, not `"never"`. A Dagger
+client sends the whole call chain again for every call. With `"never"`, each of
+`releasable()`, `container()` and `ship()` would rerun `prepare` and could see a
+newer head. With `"session"`, a `Drive` is one snapshot for the whole run, and a
+new run reads the remote again. `publish` and `ship` have side effects, so they
+stay `"never"`.
+
 ## 8. Release procedure
 
 ### 8.1 Prepare
@@ -199,8 +206,10 @@ export class Drive {
 1. Read the head of `branch` with `git ls-remote`, using the token.
    This is `Drive.commit`.
 2. In Cattle Drive's Git container, do a full clone with tags, then
-   `git checkout --detach <commit>`. Key the clone on the commit, so the cache
-   can't serve an old head.
+   `git checkout --detach <commit>`. Key the clone on the commit and a hash of
+   the remote's tag refs, so the cache can't serve an old head or an old set of
+   tags. A tag pushed or deleted without a new commit changes the version
+   decision.
 3. Mount the clone, including `.git`, at `/src` in the toolchain, then run `install`.
 4. Find the candidate with `<gitCliff> --offline --bumped-version`, and strip any `v` prefix.
 5. Decide whether the candidate is releasable (section 8.2).
@@ -237,6 +246,8 @@ export class Drive {
    `chore(release): v<version>` as the configured author and committer.
 3. Create an **annotated** tag `v<version>` whose message is the release notes
    from section 8.1 step 8. Publishing later then needs only Git (section 8.5).
+   Create it with `--cleanup=verbatim`. Git's default cleanup drops lines that
+   start with `#`, which would remove the notes' Markdown headings.
 4. If `dryRun` is set, return `git show --stat HEAD` and the tag message, and stop.
 5. Push with
    `git -c push.followTags=false push --atomic origin HEAD:refs/heads/<branch> refs/tags/v<version>`.
@@ -324,7 +335,10 @@ import { cattleDrive } from "@dagger.io/cattle-drive";
 @func({ cache: "never" })
 async release(githubToken: Secret, dryRun = false): Promise<string> {
   const drive = cattleDrive(this.repository, githubToken).prepare(
-    this.base(), NPM_CI, ["npm", "run", "format"],
+    this.base(), NPM_CI, {
+      format: ["npm", "run", "format"],
+      gitCliff: "node_modules/.bin/git-cliff",
+    },
   );
   if (!(await drive.releasable())) return drive.reason();
   const prepared = drive.container();
@@ -334,12 +348,18 @@ async release(githubToken: Secret, dryRun = false): Promise<string> {
 }
 ```
 
-`publish` (recovery) becomes `checkout`, pack, then `cattleDrive(…).publish(tag, [asset])`.
+`publish` (recovery) becomes `checkout`, pack, then
+`cattleDrive(…).publish(tag, { assets: [asset], notes: "" })`.
 The consumer deletes `remote`, `checkout`, `git`, `publishRelease`,
 `CREDENTIAL_HELPER` and `PUBLISH_RELEASE`.
 
-Check the client import specifier and the call shape against the TypeScript SDK
-version in use when implementing.
+The generated client (TypeScript SDK v1.10.0) puts every parameter with a
+default into one optional options object per call. You can leave the object
+out, but once you pass it, every option whose default is a scalar is a required
+field. Options whose default is an array, such as `format` and `assets`, stay
+optional. So a consumer that sets `metadata` on `cattleDrive(…)` passes
+`branch`, the author and both API URLs too, and a consumer that sets `format` on
+`prepare` passes `gitCliff`.
 
 ### 10.2 Secrets
 
@@ -373,8 +393,9 @@ Follow Drop Calf's layout. The module is at the repository root:
 `entrypoint/`, `clients/` and `src/`. Development tooling is Bun, including
 `bun fmt` and `bun lint`, and Lefthook.
 
-Cattle Drive releases itself with its own `CattleDrive` class. Its root module
-exposes `release` and `publish` the same way a consumer does, and its workflow is
+Cattle Drive releases itself with its own `CattleDrive` class. Its `ci` module,
+in `.dagger/modules/ci`, calls Cattle Drive through the generated client and
+exposes `release` and `publish` the same way a consumer does. Its workflow is
 the reusable workflow called locally. Every Cattle Drive release is a test of
 Cattle Drive.
 
@@ -398,6 +419,13 @@ tag in a comment. They're its only runtime dependencies.
   - an existing asset with the same name
   - unprefixed historical tags
   - each `PackageMetadata` value
+
+  The checks live in an `e2e` module in `.dagger/modules/e2e`. They pass
+  Cattle Drive each service's IP address, not its hostname. A service hostname
+  resolves only inside the module that starts it, and Cattle Drive's containers
+  run in a different module. Because `prepare` is cached for the session, a
+  scenario that has to read the remote again in the same run changes an
+  argument, such as `format`.
 - **No test touches GitHub.** Real releases are Cattle Drive's own.
 
 ## 12. Migration
