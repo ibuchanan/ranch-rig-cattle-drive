@@ -214,14 +214,18 @@ stay `"never"`.
 4. Find the candidate with `<gitCliff> --offline --bumped-version`, and strip any `v` prefix.
 5. Decide whether the candidate is releasable (section 8.2).
    If it isn't, return a `Drive` with `releasable: false` and a reason. Nothing has failed.
-6. Write the version to package metadata (section 8.4).
-7. Run `<gitCliff> --offline --tag v<version> --unreleased --prepend CHANGELOG.md`,
+6. Fail if `CHANGELOG.md` already has an unreleased section: the heading that
+   `<gitCliff> --offline --unreleased --strip header` renders first, as a whole
+   line. Prepending would leave it below the new release
+   ([specification 01](01-forge-app-delivery.md), section 10.1).
+7. Write the version to package metadata (section 8.4).
+8. Run `<gitCliff> --offline --tag v<version> --unreleased --prepend CHANGELOG.md`,
    creating `CHANGELOG.md` if it's missing.
-8. Render the release notes with
+9. Render the release notes with
    `<gitCliff> --offline --unreleased --tag v<version> --strip header`,
    and keep them in the `Drive`.
-9. Run `format`, if the consumer gave one.
-10. Fail if anything changed outside the declared files:
+10. Run `format`, if the consumer gave one.
+11. Fail if anything changed outside the declared files:
     `CHANGELOG.md` and the metadata files.
     If formatting touches other files, `main` wasn't formatted, and the consumer's checks would fail anyway.
 
@@ -245,7 +249,7 @@ stay `"never"`.
 2. In the Git container, stage only the declared files, then commit
    `chore(release): v<version>` as the configured author and committer.
 3. Create an **annotated** tag `v<version>` whose message is the release notes
-   from section 8.1 step 8. Publishing later then needs only Git (section 8.5).
+   from section 8.1 step 9. Publishing later then needs only Git (section 8.5).
    Create it with `--cleanup=verbatim`. Git's default cleanup drops lines that
    start with `#`, which would remove the notes' Markdown headings.
 4. If `dryRun` is set, return `git show --stat HEAD` and the tag message, and stop.

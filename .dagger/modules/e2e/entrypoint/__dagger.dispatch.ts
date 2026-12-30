@@ -100,6 +100,12 @@ async function invoke(
           return __result
         }
 
+        case "existingChangelog": {
+          const __parent = rebuildE2E(parentJson)
+          const __result = await __parent.existingChangelog()
+          return __result
+        }
+
         case "firstRelease": {
           const __parent = rebuildE2E(parentJson)
           const __result = await __parent.firstRelease()
@@ -151,6 +157,12 @@ async function invoke(
         case "unprefixedTags": {
           const __parent = rebuildE2E(parentJson)
           const __result = await __parent.unprefixedTags()
+          return __result
+        }
+
+        case "unreleasedSection": {
+          const __parent = rebuildE2E(parentJson)
+          const __result = await __parent.unreleasedSection()
           return __result
         }
         default:

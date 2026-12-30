@@ -92,6 +92,21 @@ git commit -am "style: Format the repository"
 git push
 ```
 
+## `CHANGELOG.md has an unreleased section, "<heading>", at line N`
+
+Nothing was written or pushed. `CHANGELOG.md` on `main` has a section for
+unreleased work, and the release would have been prepended above it, leaving it
+under a release. Usually a `changelog` script wrote it, such as
+`git cliff --unreleased -o CHANGELOG.md` from the Drop Calf template.
+
+1. Move any hand-written notes from the section into commit messages, where
+   git-cliff will find them for the next release.
+2. Delete the section from `CHANGELOG.md`.
+3. Stop running any script that writes it. Cattle Drive writes the changelog.
+   To preview the next release's notes, run git-cliff without `-o`:
+   `git cliff --unreleased --strip header`.
+4. Commit and push. The next run releases.
+
 ## `Candidate X is not greater than the highest release tag Y`
 
 git-cliff proposed a version that's already behind the latest release. Check

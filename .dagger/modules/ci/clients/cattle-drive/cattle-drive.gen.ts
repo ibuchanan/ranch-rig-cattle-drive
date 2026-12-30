@@ -18,54 +18,54 @@ export type CattleDrivePrepareOpts = {
   /**
    * The format command, such as ["npm", "run", "format"]; empty for none.
    */
-  format?: string[] // cattle-drive (../../../../../src/index.ts:145:5)
+  format?: string[] // cattle-drive (../../../../../src/index.ts:146:5)
 
   /**
    * git-cliff for the toolchain's platform, relative to /src.
    */
-  gitCliff: string // cattle-drive (../../../../../src/index.ts:147:5)
+  gitCliff: string // cattle-drive (../../../../../src/index.ts:148:5)
 }
 
 export type CattleDrivePublishOpts = {
   /**
    * Files to attach; one whose name is already attached is left in place.
    */
-  assets?: File[] // cattle-drive (../../../../../src/index.ts:193:5)
+  assets?: File[] // cattle-drive (../../../../../src/index.ts:195:5)
 
   /**
    * Release notes, only for lightweight tags, which carry no message.
    */
-  notes: string // cattle-drive (../../../../../src/index.ts:195:5)
+  notes: string // cattle-drive (../../../../../src/index.ts:197:5)
 }
 
 export type CattleDriveDriveShipOpts = {
   /**
    * Files built from the prepared tree to attach to the release.
    */
-  assets?: File[] // cattle-drive (../../../../../src/index.ts:365:5)
+  assets?: File[] // cattle-drive (../../../../../src/index.ts:390:5)
 
   /**
    * Commit and tag in a container, and report them, without pushing.
    */
-  dryRun: boolean // cattle-drive (../../../../../src/index.ts:367:5)
+  dryRun: boolean // cattle-drive (../../../../../src/index.ts:392:5)
 }
 
-export enum CattleDrivePackageMetadata { // cattle-drive (../../../../../src/index.ts:44:13)
+export enum CattleDrivePackageMetadata { // cattle-drive (../../../../../src/index.ts:45:13)
 
   /**
    * package.json only; bun.lock is left unchanged
    */
-  Bun = "bun", // cattle-drive (../../../../../src/index.ts:48:3)
+  Bun = "bun", // cattle-drive (../../../../../src/index.ts:49:3)
 
   /**
    * No package manifest; tags and CHANGELOG.md only
    */
-  None = "none", // cattle-drive (../../../../../src/index.ts:50:3)
+  None = "none", // cattle-drive (../../../../../src/index.ts:51:3)
 
   /**
    * package.json and package-lock.json
    */
-  Npm = "npm", // cattle-drive (../../../../../src/index.ts:46:3)
+  Npm = "npm", // cattle-drive (../../../../../src/index.ts:47:3)
 }
 
 /**
@@ -105,36 +105,36 @@ export type ClientCattleDriveOpts = {
   /**
    * The branch to release from.
    */
-  branch: string // cattle-drive (../../../../../src/index.ts:89:5)
+  branch: string // cattle-drive (../../../../../src/index.ts:90:5)
 
   /**
    * Which package metadata carries the version.
    */
-  metadata: CattleDrivePackageMetadata // cattle-drive (../../../../../src/index.ts:91:5)
+  metadata: CattleDrivePackageMetadata // cattle-drive (../../../../../src/index.ts:92:5)
 
   /**
    * Author and committer of the release commit, and tagger of its tag.
    */
-  authorName: string // cattle-drive (../../../../../src/index.ts:93:5)
+  authorName: string // cattle-drive (../../../../../src/index.ts:94:5)
 
   /**
    * Email of the release commit's author, committer and tagger.
    */
-  authorEmail: string // cattle-drive (../../../../../src/index.ts:95:5)
+  authorEmail: string // cattle-drive (../../../../../src/index.ts:96:5)
 
   /**
    * GitHub REST base URL; overridden by tests and for GitHub Enterprise.
    */
-  apiUrl: string // cattle-drive (../../../../../src/index.ts:97:5)
+  apiUrl: string // cattle-drive (../../../../../src/index.ts:98:5)
 
   /**
    * GitHub uploads base URL; overridden by tests and for GitHub Enterprise.
    */
-  uploadsUrl: string // cattle-drive (../../../../../src/index.ts:99:5)
+  uploadsUrl: string // cattle-drive (../../../../../src/index.ts:100:5)
 }
 
 
-export class CattleDrive extends BaseClient { // cattle-drive (../../../../../src/index.ts:73:14)
+export class CattleDrive extends BaseClient { // cattle-drive (../../../../../src/index.ts:74:14)
   private readonly _id?: ID | undefined = undefined
   private readonly _publish?: string | undefined = undefined
 
@@ -176,7 +176,7 @@ export class CattleDrive extends BaseClient { // cattle-drive (../../../../../sr
    * @param ref A branch, a tag, or a full commit SHA.
    * @param install The install command, such as ["npm", "ci"]; empty for none.
    */
-  checkout = (ref: string, toolchain: Container, install: string[]): Container => { // cattle-drive (../../../../../src/index.ts:116:9)
+  checkout = (ref: string, toolchain: Container, install: string[]): Container => { // cattle-drive (../../../../../src/index.ts:117:9)
 
     const ctx = this._ctx.select(
       "checkout",
@@ -196,8 +196,8 @@ export class CattleDrive extends BaseClient { // cattle-drive (../../../../../sr
    * @param opts.format The format command, such as ["npm", "run", "format"]; empty for none.
    * @param opts.gitCliff git-cliff for the toolchain's platform, relative to /src.
    */
-  prepare = (toolchain: Container, install: string[], opts?: CattleDrivePrepareOpts // cattle-drive (../../../../../src/index.ts:139:9) 
-		): CattleDriveDrive => { // cattle-drive (../../../../../src/index.ts:139:9)
+  prepare = (toolchain: Container, install: string[], opts?: CattleDrivePrepareOpts // cattle-drive (../../../../../src/index.ts:140:9) 
+		): CattleDriveDrive => { // cattle-drive (../../../../../src/index.ts:140:9)
 
     const ctx = this._ctx.select(
       "prepare",
@@ -213,8 +213,8 @@ export class CattleDrive extends BaseClient { // cattle-drive (../../../../../sr
    * @param opts.notes Release notes, only for lightweight tags, which carry no message.
    */
   publish = async (tag: string, 
-    opts?: CattleDrivePublishOpts // cattle-drive (../../../../../src/index.ts:189:9) 
-    ): Promise<string> => { // cattle-drive (../../../../../src/index.ts:189:9)
+    opts?: CattleDrivePublishOpts // cattle-drive (../../../../../src/index.ts:191:9) 
+    ): Promise<string> => { // cattle-drive (../../../../../src/index.ts:191:9)
     if (this._publish) {
       return this._publish
     }
@@ -234,7 +234,7 @@ export class CattleDrive extends BaseClient { // cattle-drive (../../../../../sr
 /**
  * One prepared release: releasable, or carrying the reason it isn't.
  */
-export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../../src/index.ts:327:14)
+export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../../src/index.ts:352:14)
   private readonly _id?: ID | undefined = undefined
   private readonly _commit?: string | undefined = undefined
   private readonly _reason?: string | undefined = undefined
@@ -288,7 +288,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
   /**
    * The remote branch head the release is cut from.
    */
-  commit = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:330:3)
+  commit = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:355:3)
     if (this._commit) {
       return this._commit
     }
@@ -306,7 +306,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
   /**
    * The prepared tree, for the consumer's checks and builds.
    */
-  container = (): Container => { // cattle-drive (../../../../../src/index.ts:357:3)
+  container = (): Container => { // cattle-drive (../../../../../src/index.ts:382:3)
 
     const ctx = this._ctx.select(
       "container",
@@ -317,7 +317,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
   /**
    * Why not, when releasable is false.
    */
-  reason = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:335:3)
+  reason = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:360:3)
     if (this._reason) {
       return this._reason
     }
@@ -331,7 +331,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
     
     return response
   }
-  releasable = async (): Promise<boolean> => { // cattle-drive (../../../../../src/index.ts:332:3)
+  releasable = async (): Promise<boolean> => { // cattle-drive (../../../../../src/index.ts:357:3)
     if (this._releasable) {
       return this._releasable
     }
@@ -352,8 +352,8 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
    * @param opts.dryRun Commit and tag in a container, and report them, without pushing.
    */
   ship = async (
-    opts?: CattleDriveDriveShipOpts // cattle-drive (../../../../../src/index.ts:363:9) 
-    ): Promise<string> => { // cattle-drive (../../../../../src/index.ts:363:9)
+    opts?: CattleDriveDriveShipOpts // cattle-drive (../../../../../src/index.ts:388:9) 
+    ): Promise<string> => { // cattle-drive (../../../../../src/index.ts:388:9)
     if (this._ship) {
       return this._ship
     }
@@ -372,7 +372,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
   /**
    * The tag, such as v1.2.3; empty when not releasable.
    */
-  tag = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:341:3)
+  tag = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:366:3)
     if (this._tag) {
       return this._tag
     }
@@ -390,7 +390,7 @@ export class CattleDriveDrive extends BaseClient { // cattle-drive (../../../../
   /**
    * The version, such as 1.2.3; empty when not releasable.
    */
-  version = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:338:3)
+  version = async (): Promise<string> => { // cattle-drive (../../../../../src/index.ts:363:3)
     if (this._version) {
       return this._version
     }

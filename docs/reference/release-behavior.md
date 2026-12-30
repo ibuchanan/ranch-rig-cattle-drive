@@ -14,14 +14,18 @@
    strip any `v` prefix.
 5. Apply the [version rules](#version-rules). If the candidate isn't
    releasable, return a `Drive` with `releasable: false` and a `reason`.
-6. Write the version to the [metadata files](#files-written).
-7. Run `<gitCliff> --offline --tag v<version> --unreleased --prepend CHANGELOG.md`.
+6. If `CHANGELOG.md` exists, render the unreleased heading with
+   `<gitCliff> --offline --unreleased --strip header`, and fail if the file
+   already has that heading as a whole line. The new release would be
+   prepended above it, leaving the unreleased section below a release.
+7. Write the version to the [metadata files](#files-written).
+8. Run `<gitCliff> --offline --tag v<version> --unreleased --prepend CHANGELOG.md`.
    If `CHANGELOG.md` doesn't exist, git-cliff creates it with `--output`
    instead.
-8. Render the release notes with
+9. Render the release notes with
    `<gitCliff> --offline --unreleased --tag v<version> --strip header`.
-9. Run `format`, if given.
-10. Fail if any file outside the declared files changed. `node_modules`
+10. Run `format`, if given.
+11. Fail if any file outside the declared files changed. `node_modules`
     directories are ignored.
 
 ## Version rules

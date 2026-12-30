@@ -68,6 +68,10 @@ function scenario(
   return new World(name, commits, options).run(run);
 }
 
+/** A changelog as a 0.1.0 release left it: seven lines, no unreleased section. */
+const CHANGELOG_0_1_0 =
+  "# Changelog\n\n## [0.1.0]\n\n### Features\n\n- Initial herd\n";
+
 /** Changed files in the release commit, one per line. */
 const RELEASE_FILES = "git show --format= --name-only HEAD";
 
@@ -484,6 +488,54 @@ export class E2E {
         );
       },
       { metadata: Metadata.None },
+    );
+  }
+
+  /** An unreleased section in CHANGELOG.md fails preparation, before anything is written. */
+  @func()
+  @check()
+  async unreleasedSection(): Promise<void> {
+    await scenario(
+      "unreleased",
+      released(Metadata.Npm, {
+        message: "feat: add a corral",
+        files: {
+          "CHANGELOG.md": `${CHANGELOG_0_1_0}\n## [unreleased]\n\n- Hand-written note\n`,
+        },
+      }),
+      async (world) => {
+        const error = await failure(world.prepare().releasable(), "prepare");
+        assertIncludes(
+          error,
+          'CHANGELOG.md has an unreleased section, "## [unreleased]", at line 9.',
+          "prepare error",
+        );
+        assertIncludes(error, "Remove the section", "prepare error");
+      },
+    );
+  }
+
+  /** Without an unreleased section, the new release goes above the old ones. */
+  @func()
+  @check()
+  async existingChangelog(): Promise<void> {
+    await scenario(
+      "changelog",
+      released(Metadata.Npm, {
+        message: "feat: add a corral",
+        files: { "CHANGELOG.md": CHANGELOG_0_1_0 },
+      }),
+      async (world) => {
+        await world.prepare().ship({ dryRun: false });
+        const changelog = await world.inRemote("cat CHANGELOG.md");
+        const added = changelog.indexOf("## [0.2.0]");
+        const kept = changelog.indexOf("## [0.1.0]");
+        assert(
+          added !== -1 && kept !== -1 && added < kept,
+          `changelog: expected 0.2.0 above 0.1.0, got:\n${changelog}`,
+        );
+        assertIncludes(changelog, "- Initial herd", "changelog keeps 0.1.0");
+      },
     );
   }
 

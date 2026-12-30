@@ -4,10 +4,11 @@
 
 [changelog]
 # A Tera template rendered once above every release.
-# This is where the changelog's prose lives: `CHANGELOG.md` is regenerated
-# whole from this file and the commit history, so anything written into the
-# Markdown by hand would be lost on the next `npm run changelog`. Keeping the
-# title and preamble here makes the seeded `CHANGELOG.md` reproducible instead.
+# This is where the changelog's prose lives: Cattle Drive writes `CHANGELOG.md`
+# from this file and the commit history, one release at a time, and refuses to
+# release over an unreleased section. `bun run changelog` previews the next
+# release's notes on stdout; it writes nothing. Keeping the title and preamble
+# here makes the seeded `CHANGELOG.md` reproducible.
 header = """
 # Changelog
 

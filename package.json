@@ -12,7 +12,7 @@
   },
   "scripts": {
     "build": "bun build --compile ./src/index.ts --outfile ./dist/cli",
-    "changelog": "git cliff --config cliff.toml --unreleased -o CHANGELOG.md",
+    "changelog": "git cliff --config cliff.toml --unreleased --strip header",
     "check": "bun run --parallel lint test",
     "clean": "rm -rf dist",
     "format": "bun fmt",

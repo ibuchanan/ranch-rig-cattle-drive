@@ -33,71 +33,71 @@ type Entrypoint implements ModuleEntrypoint {
   pub types: [TypeDef!]! {
     [
       typeDef
-        .withObject("CattleDrive", sourceMap: sourceMap("src/index.ts", 73, 14))
+        .withObject("CattleDrive", sourceMap: sourceMap("src/index.ts", 74, 14))
         .withFunction(
           function("checkout", typeDef.withObject("Container"))
             .withDescription("The repository at a ref, with its full history, installed in the toolchain at /src.\nResolved once per session, so every use of the container sees the same commit.")
-            .withSourceMap(sourceMap("src/index.ts", 116, 9))
-            .withArg("ref", typeDef.withKind(TypeDefKind.STRING_KIND), description: "A branch, a tag, or a full commit SHA.", sourceMap: sourceMap("src/index.ts", 118, 5))
-            .withArg("toolchain", typeDef.withObject("Container"), sourceMap: sourceMap("src/index.ts", 119, 5))
-            .withArg("install", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "The install command, such as [\"npm\", \"ci\"]; empty for none.", sourceMap: sourceMap("src/index.ts", 121, 5))
+            .withSourceMap(sourceMap("src/index.ts", 117, 9))
+            .withArg("ref", typeDef.withKind(TypeDefKind.STRING_KIND), description: "A branch, a tag, or a full commit SHA.", sourceMap: sourceMap("src/index.ts", 119, 5))
+            .withArg("toolchain", typeDef.withObject("Container"), sourceMap: sourceMap("src/index.ts", 120, 5))
+            .withArg("install", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "The install command, such as [\"npm\", \"ci\"]; empty for none.", sourceMap: sourceMap("src/index.ts", 122, 5))
             .withCachePolicy(FunctionCachePolicy.PER_SESSION),
         )
         .withFunction(
           function("prepare", typeDef.withObject("Drive"))
             .withDescription("Prepare the next release from the remote branch head.\n\nCached for the session: every call on the returned Drive (releasable,\ncontainer, ship) sees the same head, so what the consumer checks is what\nships. A new run is a new session, and reads the head again.")
-            .withSourceMap(sourceMap("src/index.ts", 139, 9))
-            .withArg("toolchain", typeDef.withObject("Container"), description: "The consumer's image and tools; it needs no Git, curl or credentials.", sourceMap: sourceMap("src/index.ts", 141, 5))
-            .withArg("install", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "The install command, such as [\"npm\", \"ci\", \"--no-audit\", \"--no-fund\"].", sourceMap: sourceMap("src/index.ts", 143, 5))
-            .withArg("format", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "The format command, such as [\"npm\", \"run\", \"format\"]; empty for none.", sourceMap: sourceMap("src/index.ts", 145, 5))
-            .withArg("gitCliff", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"node_modules/.bin/git-cliff\"" :: Dagger.JSON), description: "git-cliff for the toolchain's platform, relative to /src.", sourceMap: sourceMap("src/index.ts", 147, 5))
+            .withSourceMap(sourceMap("src/index.ts", 140, 9))
+            .withArg("toolchain", typeDef.withObject("Container"), description: "The consumer's image and tools; it needs no Git, curl or credentials.", sourceMap: sourceMap("src/index.ts", 142, 5))
+            .withArg("install", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)), description: "The install command, such as [\"npm\", \"ci\", \"--no-audit\", \"--no-fund\"].", sourceMap: sourceMap("src/index.ts", 144, 5))
+            .withArg("format", typeDef.withListOf(typeDef.withKind(TypeDefKind.STRING_KIND)).withOptional(true), description: "The format command, such as [\"npm\", \"run\", \"format\"]; empty for none.", sourceMap: sourceMap("src/index.ts", 146, 5))
+            .withArg("gitCliff", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"node_modules/.bin/git-cliff\"" :: Dagger.JSON), description: "git-cliff for the toolchain's platform, relative to /src.", sourceMap: sourceMap("src/index.ts", 148, 5))
             .withCachePolicy(FunctionCachePolicy.PER_SESSION),
         )
         .withFunction(
           function("publish", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Create, or complete, the GitHub Release for a pushed tag.")
-            .withSourceMap(sourceMap("src/index.ts", 189, 9))
-            .withArg("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The pushed tag, such as v1.2.3.", sourceMap: sourceMap("src/index.ts", 191, 5))
-            .withArg("assets", typeDef.withListOf(typeDef.withObject("File")).withOptional(true), description: "Files to attach; one whose name is already attached is left in place.", sourceMap: sourceMap("src/index.ts", 193, 5))
-            .withArg("notes", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"\"" :: Dagger.JSON), description: "Release notes, only for lightweight tags, which carry no message.", sourceMap: sourceMap("src/index.ts", 195, 5))
+            .withSourceMap(sourceMap("src/index.ts", 191, 9))
+            .withArg("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The pushed tag, such as v1.2.3.", sourceMap: sourceMap("src/index.ts", 193, 5))
+            .withArg("assets", typeDef.withListOf(typeDef.withObject("File")).withOptional(true), description: "Files to attach; one whose name is already attached is left in place.", sourceMap: sourceMap("src/index.ts", 195, 5))
+            .withArg("notes", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"\"" :: Dagger.JSON), description: "Release notes, only for lightweight tags, which carry no message.", sourceMap: sourceMap("src/index.ts", 197, 5))
             .withCachePolicy(FunctionCachePolicy.NEVER),
         )
         .withConstructor(
           function("", typeDef.withObject("CattleDrive"))
-            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), description: "HTTPS clone URL of the repository to release.", sourceMap: sourceMap("src/index.ts", 85, 5))
-            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository, push the branch and tags, and create releases.", sourceMap: sourceMap("src/index.ts", 87, 5))
-            .withArg("branch", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"main\"" :: Dagger.JSON), description: "The branch to release from.", sourceMap: sourceMap("src/index.ts", 89, 5))
-            .withArg("metadata", typeDef.withEnum("PackageMetadata"), defaultValue: ("\"Npm\"" :: Dagger.JSON), description: "Which package metadata carries the version.", sourceMap: sourceMap("src/index.ts", 91, 5))
-            .withArg("authorName", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"github-actions[bot]\"" :: Dagger.JSON), description: "Author and committer of the release commit, and tagger of its tag.", sourceMap: sourceMap("src/index.ts", 93, 5))
-            .withArg("authorEmail", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"41898282+github-actions[bot]@users.noreply.github.com\"" :: Dagger.JSON), description: "Email of the release commit's author, committer and tagger.", sourceMap: sourceMap("src/index.ts", 95, 5))
-            .withArg("apiUrl", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://api.github.com\"" :: Dagger.JSON), description: "GitHub REST base URL; overridden by tests and for GitHub Enterprise.", sourceMap: sourceMap("src/index.ts", 97, 5))
-            .withArg("uploadsUrl", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://uploads.github.com\"" :: Dagger.JSON), description: "GitHub uploads base URL; overridden by tests and for GitHub Enterprise.", sourceMap: sourceMap("src/index.ts", 99, 5)),
+            .withArg("repository", typeDef.withKind(TypeDefKind.STRING_KIND), description: "HTTPS clone URL of the repository to release.", sourceMap: sourceMap("src/index.ts", 86, 5))
+            .withArg("githubToken", typeDef.withObject("Secret"), description: "Token that can read the repository, push the branch and tags, and create releases.", sourceMap: sourceMap("src/index.ts", 88, 5))
+            .withArg("branch", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"main\"" :: Dagger.JSON), description: "The branch to release from.", sourceMap: sourceMap("src/index.ts", 90, 5))
+            .withArg("metadata", typeDef.withEnum("PackageMetadata"), defaultValue: ("\"Npm\"" :: Dagger.JSON), description: "Which package metadata carries the version.", sourceMap: sourceMap("src/index.ts", 92, 5))
+            .withArg("authorName", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"github-actions[bot]\"" :: Dagger.JSON), description: "Author and committer of the release commit, and tagger of its tag.", sourceMap: sourceMap("src/index.ts", 94, 5))
+            .withArg("authorEmail", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"41898282+github-actions[bot]@users.noreply.github.com\"" :: Dagger.JSON), description: "Email of the release commit's author, committer and tagger.", sourceMap: sourceMap("src/index.ts", 96, 5))
+            .withArg("apiUrl", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://api.github.com\"" :: Dagger.JSON), description: "GitHub REST base URL; overridden by tests and for GitHub Enterprise.", sourceMap: sourceMap("src/index.ts", 98, 5))
+            .withArg("uploadsUrl", typeDef.withKind(TypeDefKind.STRING_KIND), defaultValue: ("\"https://uploads.github.com\"" :: Dagger.JSON), description: "GitHub uploads base URL; overridden by tests and for GitHub Enterprise.", sourceMap: sourceMap("src/index.ts", 100, 5)),
         ),
       typeDef
-        .withObject("Drive", description: "One prepared release: releasable, or carrying the reason it isn't.", sourceMap: sourceMap("src/index.ts", 327, 14))
+        .withObject("Drive", description: "One prepared release: releasable, or carrying the reason it isn't.", sourceMap: sourceMap("src/index.ts", 352, 14))
         .withFunction(
           function("container", typeDef.withObject("Container"))
             .withDescription("The prepared tree, for the consumer's checks and builds.")
-            .withSourceMap(sourceMap("src/index.ts", 357, 3)),
+            .withSourceMap(sourceMap("src/index.ts", 382, 3)),
         )
         .withFunction(
           function("ship", typeDef.withKind(TypeDefKind.STRING_KIND))
             .withDescription("Commit, tag, push and publish; with dryRun, return the commit and tag without pushing.")
-            .withSourceMap(sourceMap("src/index.ts", 363, 9))
-            .withArg("assets", typeDef.withListOf(typeDef.withObject("File")).withOptional(true), description: "Files built from the prepared tree to attach to the release.", sourceMap: sourceMap("src/index.ts", 365, 5))
-            .withArg("dryRun", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), defaultValue: ("false" :: Dagger.JSON), description: "Commit and tag in a container, and report them, without pushing.", sourceMap: sourceMap("src/index.ts", 367, 5))
+            .withSourceMap(sourceMap("src/index.ts", 388, 9))
+            .withArg("assets", typeDef.withListOf(typeDef.withObject("File")).withOptional(true), description: "Files built from the prepared tree to attach to the release.", sourceMap: sourceMap("src/index.ts", 390, 5))
+            .withArg("dryRun", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), defaultValue: ("false" :: Dagger.JSON), description: "Commit and tag in a container, and report them, without pushing.", sourceMap: sourceMap("src/index.ts", 392, 5))
             .withCachePolicy(FunctionCachePolicy.NEVER),
         )
-        .withField("commit", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The remote branch head the release is cut from.", sourceMap: sourceMap("src/index.ts", 330, 3))
-        .withField("reason", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Why not, when releasable is false.", sourceMap: sourceMap("src/index.ts", 335, 3))
-        .withField("releasable", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), sourceMap: sourceMap("src/index.ts", 332, 3))
-        .withField("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The tag, such as v1.2.3; empty when not releasable.", sourceMap: sourceMap("src/index.ts", 341, 3))
-        .withField("version", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The version, such as 1.2.3; empty when not releasable.", sourceMap: sourceMap("src/index.ts", 338, 3)),
+        .withField("commit", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The remote branch head the release is cut from.", sourceMap: sourceMap("src/index.ts", 355, 3))
+        .withField("reason", typeDef.withKind(TypeDefKind.STRING_KIND), description: "Why not, when releasable is false.", sourceMap: sourceMap("src/index.ts", 360, 3))
+        .withField("releasable", typeDef.withKind(TypeDefKind.BOOLEAN_KIND), sourceMap: sourceMap("src/index.ts", 357, 3))
+        .withField("tag", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The tag, such as v1.2.3; empty when not releasable.", sourceMap: sourceMap("src/index.ts", 366, 3))
+        .withField("version", typeDef.withKind(TypeDefKind.STRING_KIND), description: "The version, such as 1.2.3; empty when not releasable.", sourceMap: sourceMap("src/index.ts", 363, 3)),
       typeDef
-        .withEnum("PackageMetadata", sourceMap: sourceMap("src/index.ts", 44, 13))
-        .withEnumMember("Bun", description: "package.json only; bun.lock is left unchanged", sourceMap: sourceMap("src/index.ts", 48, 3), value: "bun")
-        .withEnumMember("None", description: "No package manifest; tags and CHANGELOG.md only", sourceMap: sourceMap("src/index.ts", 50, 3), value: "none")
-        .withEnumMember("Npm", description: "package.json and package-lock.json", sourceMap: sourceMap("src/index.ts", 46, 3), value: "npm"),
+        .withEnum("PackageMetadata", sourceMap: sourceMap("src/index.ts", 45, 13))
+        .withEnumMember("Bun", description: "package.json only; bun.lock is left unchanged", sourceMap: sourceMap("src/index.ts", 49, 3), value: "bun")
+        .withEnumMember("None", description: "No package manifest; tags and CHANGELOG.md only", sourceMap: sourceMap("src/index.ts", 51, 3), value: "none")
+        .withEnumMember("Npm", description: "package.json and package-lock.json", sourceMap: sourceMap("src/index.ts", 47, 3), value: "npm"),
     ]
   }
 

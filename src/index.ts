@@ -14,6 +14,7 @@ import {
 } from "@dagger.io/core";
 import { func, object } from "@dagger.io/module";
 
+import { firstHeading, lineOf, unreleasedSectionError } from "./changelog.ts";
 import {
   CHANGELOG,
   declaredFiles,
@@ -163,6 +164,7 @@ export class CattleDrive {
     if (!decision.releasable) {
       return Object.assign(drive, { reason: decision.reason });
     }
+    await this.requireNoUnreleasedSection(installed, repository, gitCliff);
     const version = decision.version;
     const tag = `v${version}`;
     const release = await this.prepareRelease(
@@ -224,6 +226,29 @@ export class CattleDrive {
         ? undefined
         : readPackageVersion(await repository.file("package.json").contents());
     return decideVersion({ candidate, tags: tagNames(refs), packageVersion });
+  }
+
+  /**
+   * Fail when CHANGELOG.md already has an unreleased section: prepending the
+   * release would leave it below. The heading is rendered by the consumer's
+   * git-cliff without a version, so it's whatever their template writes.
+   */
+  private async requireNoUnreleasedSection(
+    installed: Container,
+    repository: Directory,
+    gitCliff: string,
+  ): Promise<void> {
+    if (!(await repository.exists(CHANGELOG))) return;
+    const heading = firstHeading(
+      await installed
+        .withExec([gitCliff, "--offline", "--unreleased", "--strip", "header"])
+        .stdout(),
+    );
+    if (heading === undefined) return;
+    const line = lineOf(await repository.file(CHANGELOG).contents(), heading);
+    if (line !== undefined) {
+      throw new Error(unreleasedSectionError(heading, line));
+    }
   }
 
   /** Write the version and changelog, and render the release notes. */

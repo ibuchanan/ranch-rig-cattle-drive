@@ -31,5 +31,3 @@ All notable changes to this project are documented here.
 ### ⚙️ Miscellaneous Tasks
 
 - _(dagger)_ Initialize Cattle Drive as a Dagger module
-
-## [unreleased]

@@ -33,89 +33,101 @@ type Entrypoint implements ModuleEntrypoint {
   pub types: [TypeDef!]! {
     [
       typeDef
-        .withObject("E2E", sourceMap: sourceMap("src/index.ts", 75, 14))
+        .withObject("E2E", sourceMap: sourceMap("src/index.ts", 79, 14))
         .withFunction(
           function("breakingOnZero", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("A breaking change on 0.x bumps the minor version, as cliff.toml asks.")
-            .withSourceMap(sourceMap("src/index.ts", 193, 9))
+            .withSourceMap(sourceMap("src/index.ts", 197, 9))
             .withCheck,
         )
         .withFunction(
           function("bunMetadata", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Bun metadata writes package.json only, and leaves bun.lock byte for byte.")
-            .withSourceMap(sourceMap("src/index.ts", 436, 9))
+            .withSourceMap(sourceMap("src/index.ts", 440, 9))
             .withCheck,
         )
         .withFunction(
           function("dryRun", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("A dry run commits and tags in a container, reports both, and pushes nothing.")
-            .withSourceMap(sourceMap("src/index.ts", 249, 9))
+            .withSourceMap(sourceMap("src/index.ts", 253, 9))
             .withCheck,
         )
         .withFunction(
           function("errorAfterPush", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("A transport error after the push landed: classified as pushed, then published.")
-            .withSourceMap(sourceMap("src/index.ts", 308, 9))
+            .withSourceMap(sourceMap("src/index.ts", 312, 9))
             .withCheck,
         )
         .withFunction(
           function("existingAsset", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("An asset already attached under the same name is kept, never replaced.")
-            .withSourceMap(sourceMap("src/index.ts", 410, 9))
+            .withSourceMap(sourceMap("src/index.ts", 414, 9))
+            .withCheck,
+        )
+        .withFunction(
+          function("existingChangelog", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
+            .withDescription("Without an unreleased section, the new release goes above the old ones.")
+            .withSourceMap(sourceMap("src/index.ts", 521, 9))
             .withCheck,
         )
         .withFunction(
           function("firstRelease", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("First release: the seeded package.json version, an annotated tag, a release with its asset.")
-            .withSourceMap(sourceMap("src/index.ts", 79, 9))
+            .withSourceMap(sourceMap("src/index.ts", 83, 9))
             .withCheck,
         )
         .withFunction(
           function("mainMoved", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Main moving during preparation stops the release without failing.")
-            .withSourceMap(sourceMap("src/index.ts", 277, 9))
+            .withSourceMap(sourceMap("src/index.ts", 281, 9))
             .withCheck,
         )
         .withFunction(
           function("minorRelease", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("A feature bumps the minor version.")
-            .withSourceMap(sourceMap("src/index.ts", 180, 9))
+            .withSourceMap(sourceMap("src/index.ts", 184, 9))
             .withCheck,
         )
         .withFunction(
           function("noMetadata", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("No package manifest: git-cliff decides the first version, and only the changelog changes.")
-            .withSourceMap(sourceMap("src/index.ts", 463, 9))
+            .withSourceMap(sourceMap("src/index.ts", 467, 9))
             .withCheck,
         )
         .withFunction(
           function("nothingToRelease", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Nothing since the last tag is a normal outcome, not a failure.")
-            .withSourceMap(sourceMap("src/index.ts", 206, 9))
+            .withSourceMap(sourceMap("src/index.ts", 210, 9))
             .withCheck,
         )
         .withFunction(
           function("patchRelease", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("A fix bumps the patch version.")
-            .withSourceMap(sourceMap("src/index.ts", 167, 9))
+            .withSourceMap(sourceMap("src/index.ts", 171, 9))
             .withCheck,
         )
         .withFunction(
           function("publishRecovery", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Publishing fails after the push; publish completes it, and repeating changes nothing.")
-            .withSourceMap(sourceMap("src/index.ts", 338, 9))
+            .withSourceMap(sourceMap("src/index.ts", 342, 9))
             .withCheck,
         )
         .withFunction(
           function("undeclaredChanges", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Formatting that touches undeclared files fails preparation: main wasn't formatted.")
-            .withSourceMap(sourceMap("src/index.ts", 493, 9))
+            .withSourceMap(sourceMap("src/index.ts", 545, 9))
             .withCheck,
         )
         .withFunction(
           function("unprefixedTags", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
             .withDescription("Historical unprefixed lightweight tags count as releases.")
-            .withSourceMap(sourceMap("src/index.ts", 227, 9))
+            .withSourceMap(sourceMap("src/index.ts", 231, 9))
+            .withCheck,
+        )
+        .withFunction(
+          function("unreleasedSection", typeDef.withKind(TypeDefKind.VOID_KIND).withOptional(true))
+            .withDescription("An unreleased section in CHANGELOG.md fails preparation, before anything is written.")
+            .withSourceMap(sourceMap("src/index.ts", 497, 9))
             .withCheck,
         )
         .withConstructor(
