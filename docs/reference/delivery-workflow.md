@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   delivery:
-    uses: ibuchanan/ranch-rig-cattle-drive/.github/workflows/delivery.yml@v0.1.0
+    uses: ibuchanan/ranch-rig-cattle-drive/.github/workflows/delivery.yml@v0.1.1
     permissions:
       contents: write
 ```

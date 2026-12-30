@@ -3,7 +3,7 @@ kind: Component
 metadata:
   name: "ranch-rig-cattle-drive"
   title: "ranch-rig-cattle-drive"
-  description: ""
+  description: "Releases a repository from continuous delivery: version, changelog, atomic tag and push, and GitHub Release."
   annotations:
     # Shared metadata for other modules lives here under forge-ranch/*.
     # Package names may contain characters that catalog identifiers cannot.

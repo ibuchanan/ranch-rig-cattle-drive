@@ -124,10 +124,10 @@ dagger module install github.com/dagger/typescript-sdk
 dagger module init typescript --path .dagger/modules/ci --name ci --install -y
 ```
 
-Add Cattle Drive to the `ci` module, as a client pinned to v0.1.0:
+Add Cattle Drive to the `ci` module, as a client pinned to v0.1.1:
 
 ```sh
-(cd .dagger/modules/ci && dagger module client add github.com/ibuchanan/ranch-rig-cattle-drive@v0.1.0 -y)
+(cd .dagger/modules/ci && dagger module client add github.com/ibuchanan/ranch-rig-cattle-drive@v0.1.1 -y)
 ```
 
 Replace `.dagger/modules/ci/src/index.ts` with the code below. Change `OWNER` to
@@ -280,7 +280,7 @@ permissions:
 
 jobs:
   delivery:
-    uses: ibuchanan/ranch-rig-cattle-drive/.github/workflows/delivery.yml@v0.1.0
+    uses: ibuchanan/ranch-rig-cattle-drive/.github/workflows/delivery.yml@v0.1.1
     permissions:
       contents: write
 ```

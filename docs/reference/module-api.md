@@ -5,7 +5,7 @@ Cattle Drive is the Dagger module `cattle-drive`, at
 as a client:
 
 ```sh
-dagger module client add github.com/ibuchanan/ranch-rig-cattle-drive@v0.1.0
+dagger module client add github.com/ibuchanan/ranch-rig-cattle-drive@v0.1.1
 ```
 
 Then import from `@dagger.io/cattle-drive`:

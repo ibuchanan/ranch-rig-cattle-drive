@@ -2,7 +2,7 @@
   "name": "ranch-rig-cattle-drive",
   "version": "0.1.1",
   "private": true,
-  "description": "",
+  "description": "Releases a repository from continuous delivery: version, changelog, atomic tag and push, and GitHub Release.",
   "license": "Apache-2.0",
   "author": "ibuchanan",
   "type": "module",
