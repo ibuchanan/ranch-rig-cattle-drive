@@ -47,4 +47,6 @@ Background, design and trade-offs.
 
 For working on Cattle Drive itself, see [DEVELOPMENT.md](../DEVELOPMENT.md).
 The design is specified in
-[specs/00-cattle-drive-overview.md](../specs/00-cattle-drive-overview.md).
+[specs/00-cattle-drive-overview.md](../specs/00-cattle-drive-overview.md), and
+what Forge apps need in
+[specs/01-forge-app-delivery.md](../specs/01-forge-app-delivery.md).

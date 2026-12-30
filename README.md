@@ -117,7 +117,9 @@ The [documentation](docs/README.md) follows [Diátaxis](https://diataxis.fr/):
   and [why Cattle Drive is built this way](docs/explanation/design-decisions.md)
 
 The design is specified in
-[specs/00-cattle-drive-overview.md](specs/00-cattle-drive-overview.md).
+[specs/00-cattle-drive-overview.md](specs/00-cattle-drive-overview.md), and
+what Forge apps need in
+[specs/01-forge-app-delivery.md](specs/01-forge-app-delivery.md).
 
 ## Tests
 
