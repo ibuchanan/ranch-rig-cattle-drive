@@ -1,6 +1,14 @@
 {
   "version": "0.2",
   "language": "en",
-  "words": ["diataxis", "secretspec", "webtriggers"],
+  "words": [
+    "curlimages",
+    "diataxis",
+    "Diátaxis",
+    "endfor",
+    "ibuchanan",
+    "secretspec",
+    "webtriggers",
+  ],
   "ignorePaths": ["node_modules/**", "vendor/**"],
 }
