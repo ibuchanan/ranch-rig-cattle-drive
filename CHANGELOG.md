@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.3] - 2026-12-30
+
+### 🐛 Bug Fixes
+
+- Refuse releases over an unreleased section
+
+### 📚 Documentation
+
+- _(spec)_ Specify Forge app delivery
+
 ## [0.1.2] - 2026-12-30
 
 ### 📚 Documentation
