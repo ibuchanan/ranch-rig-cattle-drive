@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented here.
 
+## [0.1.2] - 2026-12-30
+
+### 📚 Documentation
+
+- Write the README as the project's front door
+
 ## [0.1.1] - 2026-12-30
 
 ### 📚 Documentation
